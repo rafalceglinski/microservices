@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: EMAILPROCESSINGSERVICE
+              uri: lb://EMAILPROCESSINGSERVICE
+              predicates:
+                - Path=/api/v1/email
