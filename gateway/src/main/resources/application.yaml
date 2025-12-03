@@ -10,3 +10,8 @@ spring:
               uri: lb://EMAILPROCESSINGSERVICE
               predicates:
                 - Path=/api/v1/email
+
+eureka:
+  client:
+    register-with-eureka: false
+    eureka.client.fetch-registry: true
