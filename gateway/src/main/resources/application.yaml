@@ -10,7 +10,14 @@ spring:
               uri: lb://EMAILPROCESSINGSERVICE
               predicates:
                 - Path=/api/v1/email
-
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: 252846826832-413shk4uef8fbfmirkcub3965nh6qfid.apps.googleusercontent.com
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: email,https://www.googleapis.com/auth/gmail.readonly
 eureka:
   client:
     register-with-eureka: false
